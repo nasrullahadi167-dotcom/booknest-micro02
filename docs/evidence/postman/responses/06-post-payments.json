@@ -1,0 +1,107 @@
+{
+  "id": "6",
+  "category": "Wajib",
+  "title": "Skenario 6 — POST /api/payments (JWT Valid & Pesanan Tersedia -> 201 Created)",
+  "condition": "Menggunakan JWT valid & ID pesanan hasil Skenario 4",
+  "method": "POST",
+  "url": "http://localhost:3000/api/payments",
+  "expectedStatus": 201,
+  "actualStatus": 201,
+  "statusText": "Created",
+  "responseTimeMs": 108,
+  "responseSizeBytes": 564,
+  "correlationId": "e7ad5d96-27ad-44ab-91dd-779e611895d3",
+  "result": "PASS",
+  "request": {
+    "headers": [
+      {
+        "key": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "key": "Authorization",
+        "value": "Bearer <REDACTED>"
+      },
+      {
+        "key": "User-Agent",
+        "value": "PostmanRuntime/7.39.1"
+      },
+      {
+        "key": "Accept",
+        "value": "*/*"
+      },
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      },
+      {
+        "key": "Postman-Token",
+        "value": "a06c371f-6f79-433a-8c76-9c63630b2a9c"
+      },
+      {
+        "key": "Host",
+        "value": "localhost:3000"
+      },
+      {
+        "key": "Accept-Encoding",
+        "value": "gzip, deflate, br"
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive"
+      },
+      {
+        "key": "Content-Length",
+        "value": "39"
+      }
+    ],
+    "body": {
+      "orderId": 26,
+      "method": "QRIS"
+    }
+  },
+  "response": {
+    "statusCode": 201,
+    "statusText": "Created",
+    "correlationId": "e7ad5d96-27ad-44ab-91dd-779e611895d3",
+    "body": {
+      "success": true,
+      "message": "Transaksi pembayaran berhasil dibuat.",
+      "data": {
+        "id": 26,
+        "transactionCode": "PAY-20261216-603315",
+        "orderId": 26,
+        "userId": "usr-001",
+        "method": "QRIS",
+        "amount": 216000,
+        "status": "PENDING",
+        "paidAt": null,
+        "createdAt": "2026-12-16T17:21:08.756Z",
+        "updatedAt": "2026-12-16T17:21:08.756Z",
+        "logs": [
+          {
+            "id": 50,
+            "paymentId": 26,
+            "previousStatus": null,
+            "newStatus": "PENDING",
+            "note": "Transaksi pembayaran dibuat untuk pesanan BN-20261216-9569 (QRIS) sebesar Rp216.000.",
+            "createdAt": "2026-12-16T17:21:08.756Z"
+          }
+        ]
+      },
+      "correlationId": "e7ad5d96-27ad-44ab-91dd-779e611895d3"
+    }
+  },
+  "assertions": [
+    {
+      "assertion": "[Skenario 6] Status code harus 201 Created",
+      "passed": true,
+      "error": null
+    },
+    {
+      "assertion": "[Skenario 6] Transaksi pembayaran dibuat menggunakan ID pesanan dari Skenario 4",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

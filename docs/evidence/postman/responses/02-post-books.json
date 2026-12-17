@@ -1,0 +1,111 @@
+{
+  "id": "2",
+  "category": "Wajib",
+  "title": "Skenario 2 — POST /api/books (Data Buku Valid -> 201 Created)",
+  "condition": "Mengirim data buku valid dengan ISBN unik",
+  "method": "POST",
+  "url": "http://localhost:3000/api/books",
+  "expectedStatus": 201,
+  "actualStatus": 201,
+  "statusText": "Created",
+  "responseTimeMs": 25,
+  "responseSizeBytes": 776,
+  "correlationId": "40584902-6634-45f5-bdc3-0b62a6388e85",
+  "result": "PASS",
+  "request": {
+    "headers": [
+      {
+        "key": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "key": "User-Agent",
+        "value": "PostmanRuntime/7.39.1"
+      },
+      {
+        "key": "Accept",
+        "value": "*/*"
+      },
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      },
+      {
+        "key": "Postman-Token",
+        "value": "b715871e-f848-446a-8cc8-efc3e642ed54"
+      },
+      {
+        "key": "Host",
+        "value": "localhost:3000"
+      },
+      {
+        "key": "Accept-Encoding",
+        "value": "gzip, deflate, br"
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive"
+      },
+      {
+        "key": "Content-Length",
+        "value": "315"
+      }
+    ],
+    "body": {
+      "title": "Domain-Driven Design Distilled",
+      "author": "Vaughn Vernon",
+      "isbn": "978-602-66-8204-8",
+      "description": "Panduan ringkas penerapan Bounded Context dan Domain-Driven Design pada arsitektur microservices.",
+      "price": 155000,
+      "stock": 20,
+      "publishedYear": 2016,
+      "categoryName": "Teknologi"
+    }
+  },
+  "response": {
+    "statusCode": 201,
+    "statusText": "Created",
+    "correlationId": "40584902-6634-45f5-bdc3-0b62a6388e85",
+    "body": {
+      "success": true,
+      "message": "Buku berhasil ditambahkan ke katalog.",
+      "data": {
+        "id": 15,
+        "title": "Domain-Driven Design Distilled",
+        "author": "Vaughn Vernon",
+        "isbn": "978-602-66-8204-8",
+        "description": "Panduan ringkas penerapan Bounded Context dan Domain-Driven Design pada arsitektur microservices.",
+        "price": 155000,
+        "stock": 20,
+        "coverUrl": "/covers/default-book.svg",
+        "publishedYear": 2016,
+        "rating": 4.8,
+        "isFeatured": false,
+        "categoryId": 5,
+        "createdAt": "2026-12-16T17:21:08.245Z",
+        "updatedAt": "2026-12-16T17:21:08.245Z",
+        "category": {
+          "id": 5,
+          "name": "Teknologi",
+          "slug": "teknologi",
+          "description": "Rekayasa perangkat lunak, arsitektur sistem, dan pemrograman modern.",
+          "createdAt": "2026-12-16T15:47:07.027Z",
+          "updatedAt": "2026-12-16T15:47:07.027Z"
+        }
+      },
+      "correlationId": "40584902-6634-45f5-bdc3-0b62a6388e85"
+    }
+  },
+  "assertions": [
+    {
+      "assertion": "[Skenario 2] Status code harus 201 Created",
+      "passed": true,
+      "error": null
+    },
+    {
+      "assertion": "[Skenario 2] Buku baru tersimpan dengan ID valid dan ISBN-13 valid (13 digit + checksum Mod-10)",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

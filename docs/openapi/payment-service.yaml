@@ -1,0 +1,239 @@
+openapi: 3.0.3
+info:
+  title: BookNest — Payment Service API
+  version: 1.0.0
+  description: >
+    Domain microservice untuk mengelola simulasi transaksi pembayaran dan log riwayat pembayaran.
+    Dilindungi autentikasi JWT HS256 secara mandiri. Berkomunikasi dengan Order Service untuk
+    memverifikasi ketersediaan pesanan sebelum membuat pembayaran serta memperbarui status pesanan
+    menjadi PAID saat pembayaran berhasil.
+servers:
+  - url: http://localhost:3003
+    description: Payment Service Direct
+  - url: http://localhost:3000/api
+    description: Via API Gateway
+tags:
+  - name: Payments
+    description: 5 endpoint bisnis Payment Service (Port 3003 — Dilindungi JWT HS256)
+paths:
+  /payments:
+    post:
+      tags: [Payments]
+      summary: Membuat transaksi pembayaran untuk pesanan yang sudah terverifikasi
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentRequest'
+      responses:
+        '201':
+          description: Transaksi pembayaran berhasil dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string }
+                  data:
+                    $ref: '#/components/schemas/Payment'
+                  correlationId: { type: string }
+        '400':
+          description: Validasi input gagal
+        '401':
+          description: Unauthorized (JWT hilang, tidak valid, atau kedaluwarsa)
+        '404':
+          description: Pesanan tidak ditemukan di Order Service
+    get:
+      tags: [Payments]
+      summary: Mengambil daftar seluruh transaksi pembayaran
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [PENDING, PAID, FAILED] }
+      responses:
+        '200':
+          description: Daftar transaksi pembayaran
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  count: { type: integer }
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Payment'
+                  correlationId: { type: string }
+        '401':
+          description: Unauthorized
+  /payments/{id}:
+    get:
+      tags: [Payments]
+      summary: Mengambil detail transaksi pembayaran berdasarkan ID
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Detail pembayaran ditemukan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  data:
+                    $ref: '#/components/schemas/Payment'
+                  correlationId: { type: string }
+        '401':
+          description: Unauthorized
+        '404':
+          description: Pembayaran tidak ditemukan
+  /payments/{id}/status:
+    put:
+      tags: [Payments]
+      summary: Memperbarui status pembayaran (simulasi PAID / FAILED) & sinkronisasi ke Order Service
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [PENDING, PAID, FAILED]
+                  example: PAID
+                note:
+                  type: string
+                  example: Simulasi pembayaran berhasil dikonfirmasi oleh pengguna.
+      responses:
+        '200':
+          description: Status pembayaran diperbarui
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string }
+                  data:
+                    $ref: '#/components/schemas/Payment'
+                  orderSync:
+                    type: object
+                    nullable: true
+                    properties:
+                      orderId: { type: integer }
+                      status: { type: string }
+                  correlationId: { type: string }
+        '400':
+          description: Status pembayaran tidak valid
+        '401':
+          description: Unauthorized (JWT kedaluwarsa / tidak valid / kosong)
+        '404':
+          description: Pembayaran tidak ditemukan
+  /payments/order/{orderId}:
+    get:
+      tags: [Payments]
+      summary: Mengambil daftar transaksi pembayaran berdasarkan Order ID
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Daftar transaksi pembayaran untuk pesanan terkait
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  count: { type: integer }
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Payment'
+                  correlationId: { type: string }
+        '401':
+          description: Unauthorized
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    PaymentLog:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        paymentId: { type: integer, example: 1 }
+        previousStatus: { type: string, nullable: true, example: PENDING }
+        newStatus: { type: string, example: PAID }
+        note: { type: string }
+        createdAt: { type: string, format: date-time }
+    Payment:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        transactionCode: { type: string, example: PAY-20261216-942105 }
+        orderId: { type: integer, example: 1 }
+        userId: { type: string, example: usr-001 }
+        method:
+          type: string
+          enum: [VIRTUAL_ACCOUNT, QRIS, E_WALLET, CREDIT_CARD]
+          example: QRIS
+        amount: { type: integer, example: 216000 }
+        status:
+          type: string
+          enum: [PENDING, PAID, FAILED]
+          example: PENDING
+        paidAt: { type: string, format: date-time, nullable: true }
+        logs:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentLog'
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    CreatePaymentRequest:
+      type: object
+      required: [orderId, method]
+      properties:
+        orderId: { type: integer, example: 1 }
+        method:
+          type: string
+          enum: [VIRTUAL_ACCOUNT, QRIS, E_WALLET, CREDIT_CARD]
+          example: VIRTUAL_ACCOUNT
+    ErrorResponse:
+      type: object
+      properties:
+        success: { type: boolean, example: false }
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+        correlationId: { type: string }

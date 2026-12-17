@@ -1,0 +1,92 @@
+{
+  "id": "00",
+  "category": "Persiapan Auth",
+  "title": "0.1 POST /api/auth/demo-login (Ambil JWT Valid HS256)",
+  "condition": "Memperoleh JWT HS256 valid dari API Gateway Demo Login",
+  "method": "POST",
+  "url": "http://localhost:3000/api/auth/demo-login",
+  "expectedStatus": 200,
+  "actualStatus": 200,
+  "statusText": "OK",
+  "responseTimeMs": 49,
+  "responseSizeBytes": 666,
+  "correlationId": "c70f98ce-b314-4f2c-8824-50ff2d1eedbb",
+  "result": "PASS",
+  "request": {
+    "headers": [
+      {
+        "key": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "key": "User-Agent",
+        "value": "PostmanRuntime/7.39.1"
+      },
+      {
+        "key": "Accept",
+        "value": "*/*"
+      },
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      },
+      {
+        "key": "Postman-Token",
+        "value": "44d5adf0-71b1-453e-a8c0-3e63c96b8f5a"
+      },
+      {
+        "key": "Host",
+        "value": "localhost:3000"
+      },
+      {
+        "key": "Accept-Encoding",
+        "value": "gzip, deflate, br"
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive"
+      },
+      {
+        "key": "Content-Length",
+        "value": "33"
+      }
+    ],
+    "body": {
+      "email": "anas@booknest.id"
+    }
+  },
+  "response": {
+    "statusCode": 200,
+    "statusText": "OK",
+    "correlationId": "c70f98ce-b314-4f2c-8824-50ff2d1eedbb",
+    "body": {
+      "success": true,
+      "note": "Demo authentication helper pada API Gateway (bukan microservice bisnis keempat). Verifikasi JWT dilakukan mandiri di Order Service dan Payment Service.",
+      "data": {
+        "token": "REDACTED_JWT",
+        "tokenType": "Bearer",
+        "algorithm": "HS256",
+        "expiresAt": "2026-12-16T19:21:07.000Z",
+        "user": {
+          "id": "usr-001",
+          "name": "Anas Mahasiswa",
+          "email": "anas@booknest.id",
+          "role": "customer"
+        }
+      },
+      "correlationId": "c70f98ce-b314-4f2c-8824-50ff2d1eedbb"
+    }
+  },
+  "assertions": [
+    {
+      "assertion": "Demo login mengembalikan HTTP 200 OK",
+      "passed": true,
+      "error": null
+    },
+    {
+      "assertion": "Token JWT HS256 berhasil diterbitkan",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

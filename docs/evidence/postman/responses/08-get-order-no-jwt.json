@@ -1,0 +1,73 @@
+{
+  "id": "8",
+  "category": "Wajib",
+  "title": "Skenario 8 — GET /api/orders/{{createdOrderId}} (Tanpa JWT -> 401 Unauthorized)",
+  "condition": "Tanpa header Authorization JWT",
+  "method": "GET",
+  "url": "http://localhost:3000/api/orders/26",
+  "expectedStatus": 401,
+  "actualStatus": 401,
+  "statusText": "Unauthorized",
+  "responseTimeMs": 9,
+  "responseSizeBytes": 182,
+  "correlationId": "1be93987-7412-45b3-8923-a7ed327741e0",
+  "result": "PASS",
+  "request": {
+    "headers": [
+      {
+        "key": "User-Agent",
+        "value": "PostmanRuntime/7.39.1"
+      },
+      {
+        "key": "Accept",
+        "value": "*/*"
+      },
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      },
+      {
+        "key": "Postman-Token",
+        "value": "8f318bf5-deff-4e3b-93c4-718b9210e37d"
+      },
+      {
+        "key": "Host",
+        "value": "localhost:3000"
+      },
+      {
+        "key": "Accept-Encoding",
+        "value": "gzip, deflate, br"
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive"
+      }
+    ],
+    "body": null
+  },
+  "response": {
+    "statusCode": 401,
+    "statusText": "Unauthorized",
+    "correlationId": "1be93987-7412-45b3-8923-a7ed327741e0",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "TOKEN_MISSING",
+        "message": "Akses ditolak. Header Authorization Bearer JWT wajib disertakan."
+      },
+      "correlationId": "1be93987-7412-45b3-8923-a7ed327741e0"
+    }
+  },
+  "assertions": [
+    {
+      "assertion": "[Skenario 8] Status code harus 401 Unauthorized",
+      "passed": true,
+      "error": null
+    },
+    {
+      "assertion": "[Skenario 8] Kode error TOKEN_MISSING",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

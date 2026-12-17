@@ -1,0 +1,220 @@
+{
+  "info": {
+    "name": "BookNest Online Bookstore — Microservices API",
+    "description": "Koleksi Postman lengkap untuk 15 endpoint bisnis BookNest + Demo Login + 8 skenario Integration Testing melalui API Gateway (http://localhost:3000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "jwtToken", "value": "" },
+    { "key": "expiredJwtToken", "value": "" },
+    { "key": "createdBookId", "value": "1" },
+    { "key": "createdOrderId", "value": "1" },
+    { "key": "createdPaymentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "0. Auth Helper (Demo Login)",
+      "item": [
+        {
+          "name": "POST /api/auth/demo-login (Get Valid JWT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "pm.collectionVariables.set('jwtToken', json.data.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"anas@booknest.id\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/demo-login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Book Catalog Service (5 Endpoints — Public)",
+      "item": [
+        {
+          "name": "[Skenario 1] GET /api/books (200 OK)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/books" }
+        },
+        {
+          "name": "[Skenario 2] POST /api/books (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Clean Architecture\",\n  \"author\": \"Robert C. Martin\",\n  \"price\": 165000,\n  \"stock\": 20,\n  \"categoryName\": \"Teknologi\",\n  \"description\": \"Panduan arsitektur perangkat lunak yang modular.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "GET /api/books/:id (200 OK)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/books/1" }
+        },
+        {
+          "name": "[Skenario 3] GET /api/books/999999 (404 Not Found)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/books/999999" }
+        },
+        {
+          "name": "PUT /api/books/:id (200 OK)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 110000,\n  \"stock\": 30\n}" },
+            "url": "{{baseUrl}}/api/books/{{createdBookId}}"
+          }
+        },
+        {
+          "name": "DELETE /api/books/:id (200 OK)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/books/{{createdBookId}}" }
+        }
+      ]
+    },
+    {
+      "name": "2. Order Service (5 Endpoints — JWT HS256)",
+      "item": [
+        {
+          "name": "[Skenario 4] POST /api/orders (Valid JWT -> 201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Anas Mahasiswa\",\n  \"customerEmail\": \"anas@booknest.id\",\n  \"shippingAddress\": \"Jl. Merdeka No. 10, Bandung\",\n  \"items\": [\n    { \"bookId\": 1, \"quantity\": 2 }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "GET /api/orders (Valid JWT -> 200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "[Skenario 5] GET /api/orders/999999 (Valid JWT -> 404 Not Found)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{baseUrl}}/api/orders/999999"
+          }
+        },
+        {
+          "name": "[Skenario 8] GET /api/orders/1 (Tanpa JWT -> 401 Unauthorized)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders/1"
+          }
+        },
+        {
+          "name": "PATCH /api/orders/:id/status (Valid JWT -> 200 OK)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"PAID\"\n}" },
+            "url": "{{baseUrl}}/api/orders/{{createdOrderId}}/status"
+          }
+        },
+        {
+          "name": "DELETE /api/orders/:id (Valid JWT -> 200 OK)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{baseUrl}}/api/orders/{{createdOrderId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Payment Service (5 Endpoints — JWT HS256)",
+      "item": [
+        {
+          "name": "[Skenario 6] POST /api/payments (Valid JWT -> 201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": {{createdOrderId}},\n  \"method\": \"QRIS\"\n}"
+            },
+            "url": "{{baseUrl}}/api/payments"
+          }
+        },
+        {
+          "name": "GET /api/payments (Valid JWT -> 200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{baseUrl}}/api/payments"
+          }
+        },
+        {
+          "name": "GET /api/payments/:id (Valid JWT -> 200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{baseUrl}}/api/payments/{{createdPaymentId}}"
+          }
+        },
+        {
+          "name": "GET /api/payments/order/:orderId (Valid JWT -> 200 OK)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{jwtToken}}" }],
+            "url": "{{baseUrl}}/api/payments/order/{{createdOrderId}}"
+          }
+        },
+        {
+          "name": "PUT /api/payments/:id/status (Valid JWT -> 200 OK & Sync Order)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"PAID\"\n}" },
+            "url": "{{baseUrl}}/api/payments/{{createdPaymentId}}/status"
+          }
+        },
+        {
+          "name": "[Skenario 7] PUT /api/payments/:id/status (Expired JWT -> 401 Unauthorized)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{expiredJwtToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"PAID\"\n}" },
+            "url": "{{baseUrl}}/api/payments/{{createdPaymentId}}/status"
+          }
+        }
+      ]
+    }
+  ]
+}

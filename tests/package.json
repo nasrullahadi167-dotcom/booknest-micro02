@@ -1,0 +1,16 @@
+{
+  "name": "booknest-integration-tests",
+  "version": "1.0.0",
+  "description": "8 Mandatory Integration Test Scenarios for BookNest via API Gateway",
+  "scripts": {
+    "test": "jest --runInBand --verbose"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}

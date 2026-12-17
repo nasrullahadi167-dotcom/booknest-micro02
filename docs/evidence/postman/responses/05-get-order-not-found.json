@@ -1,0 +1,78 @@
+{
+  "id": "5",
+  "category": "Wajib",
+  "title": "Skenario 5 — GET /api/orders/999999 (JWT Valid & ID Tidak Ditemukan -> 404 Not Found)",
+  "condition": "ID pesanan tidak ditemukan (999999) + JWT valid",
+  "method": "GET",
+  "url": "http://localhost:3000/api/orders/999999",
+  "expectedStatus": 404,
+  "actualStatus": 404,
+  "statusText": "Not Found",
+  "responseTimeMs": 9,
+  "responseSizeBytes": 176,
+  "correlationId": "cc4f52ad-883b-49d9-bf3d-8d39428e274b",
+  "result": "PASS",
+  "request": {
+    "headers": [
+      {
+        "key": "Authorization",
+        "value": "Bearer <REDACTED>"
+      },
+      {
+        "key": "User-Agent",
+        "value": "PostmanRuntime/7.39.1"
+      },
+      {
+        "key": "Accept",
+        "value": "*/*"
+      },
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      },
+      {
+        "key": "Postman-Token",
+        "value": "e99b3f27-86cb-4521-923d-a52af054c1d4"
+      },
+      {
+        "key": "Host",
+        "value": "localhost:3000"
+      },
+      {
+        "key": "Accept-Encoding",
+        "value": "gzip, deflate, br"
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive"
+      }
+    ],
+    "body": null
+  },
+  "response": {
+    "statusCode": 404,
+    "statusText": "Not Found",
+    "correlationId": "cc4f52ad-883b-49d9-bf3d-8d39428e274b",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "ORDER_NOT_FOUND",
+        "message": "Pesanan dengan ID 999999 tidak ditemukan.",
+        "details": null
+      },
+      "correlationId": "cc4f52ad-883b-49d9-bf3d-8d39428e274b"
+    }
+  },
+  "assertions": [
+    {
+      "assertion": "[Skenario 5] Status code harus 404 Not Found (bukan 401 karena JWT valid)",
+      "passed": true,
+      "error": null
+    },
+    {
+      "assertion": "[Skenario 5] Kode error ORDER_NOT_FOUND",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

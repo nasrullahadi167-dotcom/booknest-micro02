@@ -1,0 +1,81 @@
+newman
+
+BookNest MICRO02 — Integration Testing (8 Skenario Wajib + 1 Tambahan)
+
+□ 0. Persiapan Autentikasi (Demo Login JWT)
+└ 0.1 POST /api/auth/demo-login (Ambil JWT Valid HS256)
+  POST http://localhost:3000/api/auth/demo-login [200 OK, 1.06kB, 49ms]
+  √  Demo login mengembalikan HTTP 200 OK
+  √  Token JWT HS256 berhasil diterbitkan
+
+□ 1. Delapan Skenario Integration Testing Wajib (MICRO02)
+└ Skenario 1 — GET /api/books (Request Normal -> 200 OK)
+  GET http://localhost:3000/api/books [200 OK, 9.51kB, 188ms]
+  √  [Skenario 1] Status code harus 200 OK
+  √  [Skenario 1] Respons berisi array buku katalog yang valid
+
+└ Skenario 2 — POST /api/books (Data Buku Valid -> 201 Created)
+  POST http://localhost:3000/api/books [201 Created, 1.18kB, 25ms]
+  √  [Skenario 2] Status code harus 201 Created
+  √  [Skenario 2] Buku baru tersimpan dengan ID valid dan ISBN-13 valid (13 digit + checksum Mod-10)
+
+└ Skenario 3 — GET /api/books/999999 (ID Tidak Ditemukan -> 404 Not Found)
+  GET http://localhost:3000/api/books/999999 [404 Not Found, 578B, 12ms]
+  √  [Skenario 3] Status code harus 404 Not Found
+  √  [Skenario 3] Kode error BOOK_NOT_FOUND
+
+└ Skenario 4 — POST /api/orders (JWT Valid & Buku Tersedia -> 201 Created)
+  POST http://localhost:3000/api/orders [201 Created, 1.06kB, 162ms]
+  √  [Skenario 4] Status code harus 201 Created
+  √  [Skenario 4] Pesanan dibuat dan totalAmount dihitung backend dari Catalog Service
+
+└ Skenario 5 — GET /api/orders/999999 (JWT Valid & ID Tidak Ditemukan -> 404 Not Found)
+  GET http://localhost:3000/api/orders/999999 [404 Not Found, 582B, 9ms]
+  √  [Skenario 5] Status code harus 404 Not Found (bukan 401 karena JWT valid)
+  √  [Skenario 5] Kode error ORDER_NOT_FOUND
+
+└ Skenario 6 — POST /api/payments (JWT Valid & Pesanan Tersedia -> 201 Created)
+  POST http://localhost:3000/api/payments [201 Created, 969B, 108ms]
+  √  [Skenario 6] Status code harus 201 Created
+  √  [Skenario 6] Transaksi pembayaran dibuat menggunakan ID pesanan dari Skenario 4
+
+└ Skenario 7 — PUT /api/payments/{{createdPaymentId}}/status (JWT Kedaluwarsa -> 401 Unauthorized)
+  PUT http://localhost:3000/api/payments/26/status [401 Unauthorized, 606B, 8ms]
+  √  [Skenario 7] Status code harus 401 Unauthorized
+  √  [Skenario 7] Kode error TOKEN_EXPIRED (signature valid, klaim exp kedaluwarsa)
+
+└ Skenario 8 — GET /api/orders/{{createdOrderId}} (Tanpa JWT -> 401 Unauthorized)
+  GET http://localhost:3000/api/orders/26 [401 Unauthorized, 591B, 9ms]
+  √  [Skenario 8] Status code harus 401 Unauthorized
+  √  [Skenario 8] Kode error TOKEN_MISSING
+
+□ 2. Pengujian Tambahan (Sinkronisasi Pembayaran PAID -> Order Service)
+└ Tambahan A — PUT /api/payments/{{createdPaymentId}}/status (JWT Valid, PAID -> 200 OK)
+  PUT http://localhost:3000/api/payments/26/status [200 OK, 1.22kB, 23ms]
+  √  [Tambahan] Status code harus 200 OK
+  √  [Tambahan] Pembayaran menjadi PAID dan orderSync menjadi PAID
+
+└ Tambahan B — GET /api/orders/{{createdOrderId}} (Verifikasi Order Status == PAID -> 200 OK)
+  GET http://localhost:3000/api/orders/26 [200 OK, 961B, 11ms]
+  √  [Tambahan] Status code harus 200 OK
+  √  [Tambahan] Status pesanan di Order Service otomatis berubah menjadi PAID
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                11 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                11 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                22 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1307ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 13.87kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 54ms [min: 8ms, max: 188ms, s.d.: 63ms] │
+└────────────────────────────────────────────────────────────────┘

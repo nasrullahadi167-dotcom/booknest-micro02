@@ -1,0 +1,263 @@
+openapi: 3.0.3
+info:
+  title: BookNest — Book Catalog Service API
+  version: 1.0.0
+  description: >
+    Domain microservice untuk mengelola katalog buku, kategori, harga, penulis, dan stok.
+    Akses bersifat publik (tanpa autentikasi JWT) untuk kebutuhan browsing katalog.
+servers:
+  - url: http://localhost:3001
+    description: Book Catalog Service Direct
+  - url: http://localhost:3000/api
+    description: Via API Gateway
+tags:
+  - name: Book Catalog
+    description: 5 endpoint bisnis Book Catalog Service (Port 3001)
+paths:
+  /books:
+    get:
+      tags: [Book Catalog]
+      summary: Mengambil daftar seluruh buku beserta kategori
+      description: Mendukung pencarian berdasarkan judul/penulis, filter kategori, buku unggulan, dan pengurutan.
+      security: []
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+          description: Kata kunci pencarian judul, penulis, atau kategori
+        - name: category
+          in: query
+          schema: { type: string }
+          description: Slug atau nama kategori (mis. fiksi-indonesia)
+        - name: categoryId
+          in: query
+          schema: { type: integer }
+        - name: featured
+          in: query
+          schema: { type: string, enum: ['true', 'false'] }
+        - name: sort
+          in: query
+          schema: { type: string, enum: [price_asc, price_desc, latest, rating] }
+      responses:
+        '200':
+          description: Daftar buku berhasil diambil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  count: { type: integer, example: 10 }
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Book'
+                  meta:
+                    type: object
+                    properties:
+                      categories:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Category'
+                  correlationId: { type: string }
+        '400':
+          description: Parameter query tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      tags: [Book Catalog]
+      summary: Menambahkan buku baru ke katalog
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBookRequest'
+      responses:
+        '201':
+          description: Buku berhasil dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string }
+                  data:
+                    $ref: '#/components/schemas/Book'
+                  correlationId: { type: string }
+        '400':
+          description: Validasi input gagal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Duplikasi ISBN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /books/{id}:
+    get:
+      tags: [Book Catalog]
+      summary: Mengambil detail satu buku berdasarkan ID
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Detail buku ditemukan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  data:
+                    $ref: '#/components/schemas/Book'
+                  correlationId: { type: string }
+        '404':
+          description: Buku tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      tags: [Book Catalog]
+      summary: Memperbarui informasi buku (harga, stok, judul, kategori, dll.)
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBookRequest'
+      responses:
+        '200':
+          description: Buku berhasil diperbarui
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string }
+                  data:
+                    $ref: '#/components/schemas/Book'
+                  correlationId: { type: string }
+        '400':
+          description: Data pembaruan tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Buku tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags: [Book Catalog]
+      summary: Menghapus buku dari katalog
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Buku berhasil dihapus
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string }
+                  data:
+                    type: object
+                    properties:
+                      id: { type: integer }
+                      title: { type: string }
+                  correlationId: { type: string }
+        '404':
+          description: Buku tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    Category:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        name: { type: string, example: Pengembangan Diri }
+        slug: { type: string, example: pengembangan-diri }
+        description: { type: string }
+    Book:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        title: { type: string, example: Atomic Habits }
+        author: { type: string, example: James Clear }
+        isbn: { type: string, example: 978-602-06-3317-6 }
+        description: { type: string }
+        price: { type: integer, example: 108000 }
+        stock: { type: integer, example: 35 }
+        coverUrl: { type: string, example: /covers/atomic-habits.svg }
+        publishedYear: { type: integer, example: 2019 }
+        rating: { type: number, example: 4.9 }
+        isFeatured: { type: boolean, example: true }
+        categoryId: { type: integer, example: 1 }
+        category:
+          $ref: '#/components/schemas/Category'
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    CreateBookRequest:
+      type: object
+      required: [title, author, price]
+      properties:
+        title: { type: string, example: Clean Architecture }
+        author: { type: string, example: Robert C. Martin }
+        isbn: { type: string, example: 978-0-13-449416-6 }
+        description: { type: string, example: Panduan perancangan arsitektur perangkat lunak modern. }
+        price: { type: integer, example: 165000 }
+        stock: { type: integer, example: 20 }
+        coverUrl: { type: string, example: /covers/default-book.svg }
+        publishedYear: { type: integer, example: 2017 }
+        categoryId: { type: integer, example: 5 }
+        categoryName: { type: string, example: Teknologi }
+    UpdateBookRequest:
+      type: object
+      properties:
+        title: { type: string }
+        author: { type: string }
+        description: { type: string }
+        price: { type: integer }
+        stock: { type: integer }
+        categoryId: { type: integer }
+    ErrorResponse:
+      type: object
+      properties:
+        success: { type: boolean, example: false }
+        error:
+          type: object
+          properties:
+            code: { type: string, example: BOOK_NOT_FOUND }
+            message: { type: string, example: Buku dengan ID 99999 tidak ditemukan. }
+        correlationId: { type: string }

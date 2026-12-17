@@ -1,0 +1,119 @@
+{
+  "id": "+1A",
+  "category": "Tambahan",
+  "title": "Tambahan A — PUT /api/payments/{{createdPaymentId}}/status (JWT Valid, PAID -> 200 OK)",
+  "condition": "JWT valid + status PAID (Payment Service -> Order Service sync)",
+  "method": "PUT",
+  "url": "http://localhost:3000/api/payments/26/status",
+  "expectedStatus": 200,
+  "actualStatus": 200,
+  "statusText": "OK",
+  "responseTimeMs": 23,
+  "responseSizeBytes": 816,
+  "correlationId": "054bc2bb-7c79-4cc2-9b9c-d177639ba4ff",
+  "result": "PASS",
+  "request": {
+    "headers": [
+      {
+        "key": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "key": "Authorization",
+        "value": "Bearer <REDACTED>"
+      },
+      {
+        "key": "User-Agent",
+        "value": "PostmanRuntime/7.39.1"
+      },
+      {
+        "key": "Accept",
+        "value": "*/*"
+      },
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      },
+      {
+        "key": "Postman-Token",
+        "value": "1917814b-efc5-46ba-aad1-65efb7f7ab59"
+      },
+      {
+        "key": "Host",
+        "value": "localhost:3000"
+      },
+      {
+        "key": "Accept-Encoding",
+        "value": "gzip, deflate, br"
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive"
+      },
+      {
+        "key": "Content-Length",
+        "value": "92"
+      }
+    ],
+    "body": {
+      "status": "PAID",
+      "note": "Verifikasi tambahan sinkronisasi PAID via Postman/Newman"
+    }
+  },
+  "response": {
+    "statusCode": 200,
+    "statusText": "OK",
+    "correlationId": "054bc2bb-7c79-4cc2-9b9c-d177639ba4ff",
+    "body": {
+      "success": true,
+      "message": "Status pembayaran berhasil diperbarui menjadi PAID.",
+      "data": {
+        "id": 26,
+        "transactionCode": "PAY-20261216-603315",
+        "orderId": 26,
+        "userId": "usr-001",
+        "method": "QRIS",
+        "amount": 216000,
+        "status": "PAID",
+        "paidAt": "2026-12-16T17:21:09.041Z",
+        "createdAt": "2026-12-16T17:21:08.756Z",
+        "updatedAt": "2026-12-16T17:21:09.046Z",
+        "logs": [
+          {
+            "id": 51,
+            "paymentId": 26,
+            "previousStatus": "PENDING",
+            "newStatus": "PAID",
+            "note": "Verifikasi tambahan sinkronisasi PAID via Postman/Newman",
+            "createdAt": "2026-12-16T17:21:09.046Z"
+          },
+          {
+            "id": 50,
+            "paymentId": 26,
+            "previousStatus": null,
+            "newStatus": "PENDING",
+            "note": "Transaksi pembayaran dibuat untuk pesanan BN-20261216-9569 (QRIS) sebesar Rp216.000.",
+            "createdAt": "2026-12-16T17:21:08.756Z"
+          }
+        ]
+      },
+      "orderSync": {
+        "orderId": 26,
+        "status": "PAID"
+      },
+      "correlationId": "054bc2bb-7c79-4cc2-9b9c-d177639ba4ff"
+    }
+  },
+  "assertions": [
+    {
+      "assertion": "[Tambahan] Status code harus 200 OK",
+      "passed": true,
+      "error": null
+    },
+    {
+      "assertion": "[Tambahan] Pembayaran menjadi PAID dan orderSync menjadi PAID",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

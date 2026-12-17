@@ -1,0 +1,98 @@
+{
+  "id": "+1B",
+  "category": "Tambahan",
+  "title": "Tambahan B — GET /api/orders/{{createdOrderId}} (Verifikasi Order Status == PAID -> 200 OK)",
+  "condition": "Verifikasi status pesanan otomatis berubah menjadi PAID",
+  "method": "GET",
+  "url": "http://localhost:3000/api/orders/26",
+  "expectedStatus": 200,
+  "actualStatus": 200,
+  "statusText": "OK",
+  "responseTimeMs": 11,
+  "responseSizeBytes": 561,
+  "correlationId": "70e7fa2f-0f10-42fc-9a30-44608709cbb6",
+  "result": "PASS",
+  "request": {
+    "headers": [
+      {
+        "key": "Authorization",
+        "value": "Bearer <REDACTED>"
+      },
+      {
+        "key": "User-Agent",
+        "value": "PostmanRuntime/7.39.1"
+      },
+      {
+        "key": "Accept",
+        "value": "*/*"
+      },
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      },
+      {
+        "key": "Postman-Token",
+        "value": "8b1f343d-3aed-4436-ae7c-f77716944a9b"
+      },
+      {
+        "key": "Host",
+        "value": "localhost:3000"
+      },
+      {
+        "key": "Accept-Encoding",
+        "value": "gzip, deflate, br"
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive"
+      }
+    ],
+    "body": null
+  },
+  "response": {
+    "statusCode": 200,
+    "statusText": "OK",
+    "correlationId": "70e7fa2f-0f10-42fc-9a30-44608709cbb6",
+    "body": {
+      "success": true,
+      "data": {
+        "id": 26,
+        "orderNumber": "BN-20261216-9569",
+        "userId": "usr-001",
+        "customerName": "Anas Mahasiswa",
+        "customerEmail": "anas@booknest.id",
+        "shippingAddress": "Jl. Pendidikan No. 42, Bandung",
+        "totalAmount": 216000,
+        "status": "PAID",
+        "createdAt": "2026-12-16T17:21:08.475Z",
+        "updatedAt": "2026-12-16T17:21:09.055Z",
+        "items": [
+          {
+            "id": 27,
+            "orderId": 26,
+            "bookId": 1,
+            "bookTitle": "Atomic Habits",
+            "bookAuthor": "James Clear",
+            "coverUrl": "/covers/atomic-habits.svg",
+            "unitPrice": 108000,
+            "quantity": 2,
+            "subtotal": 216000
+          }
+        ]
+      },
+      "correlationId": "70e7fa2f-0f10-42fc-9a30-44608709cbb6"
+    }
+  },
+  "assertions": [
+    {
+      "assertion": "[Tambahan] Status code harus 200 OK",
+      "passed": true,
+      "error": null
+    },
+    {
+      "assertion": "[Tambahan] Status pesanan di Order Service otomatis berubah menjadi PAID",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

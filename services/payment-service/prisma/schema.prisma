@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Payment {
+  id              Int          @id @default(autoincrement())
+  transactionCode String       @unique
+  orderId         Int
+  userId          String
+  method          String
+  amount          Int
+  status          String       @default("PENDING")
+  paidAt          DateTime?
+  logs            PaymentLog[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([orderId])
+  @@index([userId])
+  @@index([status])
+}
+
+model PaymentLog {
+  id             Int      @id @default(autoincrement())
+  paymentId      Int
+  previousStatus String?
+  newStatus      String
+  note           String
+  createdAt      DateTime @default(now())
+  payment        Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  @@index([paymentId])
+}

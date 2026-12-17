@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F294A"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="560" rx="14" fill="url(#bg)"/>
+  <rect x="0" y="0" width="22" height="560" fill="url(#spine)"/>
+  <rect x="44" y="42" width="190" height="24" rx="12" fill="#F59E0B" opacity="0.22"/>
+  <text x="56" y="58" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#F59E0B" letter-spacing="1.2">FIKSI INSPIRATIF</text>
+  <text x="44" y="128" font-family="Inter, Segoe UI, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">LASKAR</text>
+  <text x="44" y="172" font-family="Inter, Segoe UI, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">PELANGI</text>
+  <text x="44" y="224" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="500" fill="#CBD5E1">Kisah Sepuluh Anak Belitong Penuh Mimpi</text>
+
+      <path d="M 70 370 A 130 130 0 0 1 330 370" fill="none" stroke="#F59E0B" stroke-width="10" opacity="0.85"/>
+      <path d="M 95 370 A 105 105 0 0 1 305 370" fill="none" stroke="#38BDF8" stroke-width="8" opacity="0.75"/>
+      <path d="M 120 370 A 80 80 0 0 1 280 370" fill="none" stroke="#34D399" stroke-width="7" opacity="0.7"/>
+
+  <line x1="44" y1="452" x2="356" y2="452" stroke="#F59E0B" stroke-width="2" opacity="0.5"/>
+  <text x="44" y="486" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" letter-spacing="1.4">ANDREA HIRATA</text>
+  <text x="44" y="514" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#CBD5E1" letter-spacing="1">BOOKNEST OFFICIAL EDITION</text>
+</svg>

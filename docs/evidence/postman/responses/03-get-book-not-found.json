@@ -1,0 +1,74 @@
+{
+  "id": "3",
+  "category": "Wajib",
+  "title": "Skenario 3 — GET /api/books/999999 (ID Tidak Ditemukan -> 404 Not Found)",
+  "condition": "ID buku tidak ditemukan (999999)",
+  "method": "GET",
+  "url": "http://localhost:3000/api/books/999999",
+  "expectedStatus": 404,
+  "actualStatus": 404,
+  "statusText": "Not Found",
+  "responseTimeMs": 12,
+  "responseSizeBytes": 172,
+  "correlationId": "e21ac972-89be-40f2-81a6-e43b7d5d030b",
+  "result": "PASS",
+  "request": {
+    "headers": [
+      {
+        "key": "User-Agent",
+        "value": "PostmanRuntime/7.39.1"
+      },
+      {
+        "key": "Accept",
+        "value": "*/*"
+      },
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      },
+      {
+        "key": "Postman-Token",
+        "value": "6bee5b25-5415-4c3d-96ba-c23fb836b6f5"
+      },
+      {
+        "key": "Host",
+        "value": "localhost:3000"
+      },
+      {
+        "key": "Accept-Encoding",
+        "value": "gzip, deflate, br"
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive"
+      }
+    ],
+    "body": null
+  },
+  "response": {
+    "statusCode": 404,
+    "statusText": "Not Found",
+    "correlationId": "e21ac972-89be-40f2-81a6-e43b7d5d030b",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "BOOK_NOT_FOUND",
+        "message": "Buku dengan ID 999999 tidak ditemukan.",
+        "details": null
+      },
+      "correlationId": "e21ac972-89be-40f2-81a6-e43b7d5d030b"
+    }
+  },
+  "assertions": [
+    {
+      "assertion": "[Skenario 3] Status code harus 404 Not Found",
+      "passed": true,
+      "error": null
+    },
+    {
+      "assertion": "[Skenario 3] Kode error BOOK_NOT_FOUND",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

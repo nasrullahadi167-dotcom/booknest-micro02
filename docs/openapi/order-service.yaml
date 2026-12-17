@@ -1,0 +1,260 @@
+openapi: 3.0.3
+info:
+  title: BookNest — Order Service API
+  version: 1.0.0
+  description: >
+    Domain microservice untuk mengelola pesanan buku. Dilindungi autentikasi JWT HS256
+    yang diverifikasi secara mandiri di dalam Order Service. Saat pembuatan pesanan,
+    service berkomunikasi dengan Book Catalog Service melalui REST API untuk memverifikasi
+    keberadaan buku, stok, serta mengambil harga resmi dari katalog.
+servers:
+  - url: http://localhost:3002
+    description: Order Service Direct
+  - url: http://localhost:3000/api
+    description: Via API Gateway
+tags:
+  - name: Orders
+    description: 5 endpoint bisnis Order Service (Port 3002 — Dilindungi JWT HS256)
+paths:
+  /orders:
+    post:
+      tags: [Orders]
+      summary: Membuat pesanan baru (harga dihitung backend dari Book Catalog Service)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '201':
+          description: Pesanan berhasil dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string }
+                  data:
+                    $ref: '#/components/schemas/Order'
+                  correlationId: { type: string }
+        '400':
+          description: Validasi input gagal atau stok tidak mencukupi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Token JWT tidak ada, tidak valid, atau kedaluwarsa
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Buku tidak ditemukan di Book Catalog Service
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      tags: [Orders]
+      summary: Mengambil riwayat daftar pesanan
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [PENDING, PAID, CANCELLED] }
+      responses:
+        '200':
+          description: Daftar pesanan berhasil diambil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  count: { type: integer }
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Order'
+                  correlationId: { type: string }
+        '401':
+          description: Unauthorized (JWT tidak valid / hilang / kedaluwarsa)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /orders/{id}:
+    get:
+      tags: [Orders]
+      summary: Mengambil detail satu pesanan berdasarkan ID
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Detail pesanan ditemukan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  data:
+                    $ref: '#/components/schemas/Order'
+                  correlationId: { type: string }
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Pesanan tidak ditemukan
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags: [Orders]
+      summary: Menghapus pesanan berdasarkan ID
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Pesanan berhasil dihapus
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string }
+                  data:
+                    type: object
+                    properties:
+                      id: { type: integer }
+                      orderNumber: { type: string }
+                  correlationId: { type: string }
+        '401':
+          description: Unauthorized
+        '404':
+          description: Pesanan tidak ditemukan
+  /orders/{id}/status:
+    patch:
+      tags: [Orders]
+      summary: Memperbarui status pesanan (PENDING, PAID, CANCELLED)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [PENDING, PAID, CANCELLED]
+                  example: PAID
+      responses:
+        '200':
+          description: Status pesanan diperbarui
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string }
+                  data:
+                    $ref: '#/components/schemas/Order'
+                  correlationId: { type: string }
+        '400':
+          description: Status tidak valid
+        '401':
+          description: Unauthorized
+        '404':
+          description: Pesanan tidak ditemukan
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    OrderItem:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        orderId: { type: integer, example: 1 }
+        bookId: { type: integer, example: 1 }
+        bookTitle: { type: string, example: Atomic Habits }
+        bookAuthor: { type: string, example: James Clear }
+        coverUrl: { type: string, example: /covers/atomic-habits.svg }
+        unitPrice: { type: integer, example: 108000 }
+        quantity: { type: integer, example: 2 }
+        subtotal: { type: integer, example: 216000 }
+    Order:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        orderNumber: { type: string, example: BN-20261216-4821 }
+        userId: { type: string, example: usr-001 }
+        customerName: { type: string, example: Anas Mahasiswa }
+        customerEmail: { type: string, example: anas@booknest.id }
+        shippingAddress: { type: string, example: Jl. Merdeka No. 10, Bandung }
+        totalAmount: { type: integer, example: 216000 }
+        status: { type: string, enum: [PENDING, PAID, CANCELLED], example: PENDING }
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    CreateOrderRequest:
+      type: object
+      required: [items]
+      properties:
+        customerName: { type: string, example: Anas Mahasiswa }
+        customerEmail: { type: string, example: anas@booknest.id }
+        shippingAddress: { type: string, example: Jl. Merdeka No. 10, Bandung }
+        items:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [bookId, quantity]
+            properties:
+              bookId: { type: integer, example: 1 }
+              quantity: { type: integer, minimum: 1, example: 2 }
+    ErrorResponse:
+      type: object
+      properties:
+        success: { type: boolean, example: false }
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+        correlationId: { type: string }

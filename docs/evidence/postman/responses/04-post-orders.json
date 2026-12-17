@@ -1,0 +1,118 @@
+{
+  "id": "4",
+  "category": "Wajib",
+  "title": "Skenario 4 — POST /api/orders (JWT Valid & Buku Tersedia -> 201 Created)",
+  "condition": "Menggunakan JWT valid & buku tersedia (harga dihitung backend)",
+  "method": "POST",
+  "url": "http://localhost:3000/api/orders",
+  "expectedStatus": 201,
+  "actualStatus": 201,
+  "statusText": "Created",
+  "responseTimeMs": 162,
+  "responseSizeBytes": 658,
+  "correlationId": "a684c453-3256-4a31-aa3c-9d9f60f6fb87",
+  "result": "PASS",
+  "request": {
+    "headers": [
+      {
+        "key": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "key": "Authorization",
+        "value": "Bearer <REDACTED>"
+      },
+      {
+        "key": "User-Agent",
+        "value": "PostmanRuntime/7.39.1"
+      },
+      {
+        "key": "Accept",
+        "value": "*/*"
+      },
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      },
+      {
+        "key": "Postman-Token",
+        "value": "1f036930-8708-4e83-ac52-968b13435dc3"
+      },
+      {
+        "key": "Host",
+        "value": "localhost:3000"
+      },
+      {
+        "key": "Accept-Encoding",
+        "value": "gzip, deflate, br"
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive"
+      },
+      {
+        "key": "Content-Length",
+        "value": "199"
+      }
+    ],
+    "body": {
+      "customerName": "Anas Mahasiswa",
+      "customerEmail": "anas@booknest.id",
+      "shippingAddress": "Jl. Pendidikan No. 42, Bandung",
+      "items": [
+        {
+          "bookId": 1,
+          "quantity": 2,
+          "price": 100
+        }
+      ]
+    }
+  },
+  "response": {
+    "statusCode": 201,
+    "statusText": "Created",
+    "correlationId": "a684c453-3256-4a31-aa3c-9d9f60f6fb87",
+    "body": {
+      "success": true,
+      "message": "Pesanan berhasil dibuat dengan perhitungan harga resmi dari Book Catalog Service.",
+      "data": {
+        "id": 26,
+        "orderNumber": "BN-20261216-9569",
+        "userId": "usr-001",
+        "customerName": "Anas Mahasiswa",
+        "customerEmail": "anas@booknest.id",
+        "shippingAddress": "Jl. Pendidikan No. 42, Bandung",
+        "totalAmount": 216000,
+        "status": "PENDING",
+        "createdAt": "2026-12-16T17:21:08.475Z",
+        "updatedAt": "2026-12-16T17:21:08.475Z",
+        "items": [
+          {
+            "id": 27,
+            "orderId": 26,
+            "bookId": 1,
+            "bookTitle": "Atomic Habits",
+            "bookAuthor": "James Clear",
+            "coverUrl": "/covers/atomic-habits.svg",
+            "unitPrice": 108000,
+            "quantity": 2,
+            "subtotal": 216000
+          }
+        ]
+      },
+      "correlationId": "a684c453-3256-4a31-aa3c-9d9f60f6fb87"
+    }
+  },
+  "assertions": [
+    {
+      "assertion": "[Skenario 4] Status code harus 201 Created",
+      "passed": true,
+      "error": null
+    },
+    {
+      "assertion": "[Skenario 4] Pesanan dibuat dan totalAmount dihitung backend dari Catalog Service",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "7",
+  "category": "Wajib",
+  "title": "Skenario 7 — PUT /api/payments/{{createdPaymentId}}/status (JWT Kedaluwarsa -> 401 Unauthorized)",
+  "condition": "Menggunakan JWT HS256 kedaluwarsa (signature valid, exp lewat)",
+  "method": "PUT",
+  "url": "http://localhost:3000/api/payments/26/status",
+  "expectedStatus": 401,
+  "actualStatus": 401,
+  "statusText": "Unauthorized",
+  "responseTimeMs": 8,
+  "responseSizeBytes": 197,
+  "correlationId": "3ffde46e-6207-4a21-89ef-17cfd6ab152e",
+  "result": "PASS",
+  "request": {
+    "headers": [
+      {
+        "key": "Content-Type",
+        "value": "application/json"
+      },
+      {
+        "key": "Authorization",
+        "value": "Bearer <REDACTED>"
+      },
+      {
+        "key": "User-Agent",
+        "value": "PostmanRuntime/7.39.1"
+      },
+      {
+        "key": "Accept",
+        "value": "*/*"
+      },
+      {
+        "key": "Cache-Control",
+        "value": "no-cache"
+      },
+      {
+        "key": "Postman-Token",
+        "value": "e204f6fc-3671-41cf-8588-a08d88ff7abc"
+      },
+      {
+        "key": "Host",
+        "value": "localhost:3000"
+      },
+      {
+        "key": "Accept-Encoding",
+        "value": "gzip, deflate, br"
+      },
+      {
+        "key": "Connection",
+        "value": "keep-alive"
+      },
+      {
+        "key": "Content-Length",
+        "value": "22"
+      }
+    ],
+    "body": {
+      "status": "PAID"
+    }
+  },
+  "response": {
+    "statusCode": 401,
+    "statusText": "Unauthorized",
+    "correlationId": "3ffde46e-6207-4a21-89ef-17cfd6ab152e",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "TOKEN_EXPIRED",
+        "message": "Token JWT sudah kedaluwarsa. Silakan login kembali untuk memperoleh token baru."
+      },
+      "correlationId": "3ffde46e-6207-4a21-89ef-17cfd6ab152e"
+    }
+  },
+  "assertions": [
+    {
+      "assertion": "[Skenario 7] Status code harus 401 Unauthorized",
+      "passed": true,
+      "error": null
+    },
+    {
+      "assertion": "[Skenario 7] Kode error TOKEN_EXPIRED (signature valid, klaim exp kedaluwarsa)",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

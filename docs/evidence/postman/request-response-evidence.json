@@ -1,0 +1,1360 @@
+{
+  "generatedAt": "2026-12-16T17:27:53.013Z",
+  "runner": "Newman (Postman CLI) v6.2.1",
+  "gatewayUrl": "http://localhost:3000",
+  "mandatorySummary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "additionalSummary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  },
+  "records": [
+    {
+      "id": "00",
+      "category": "Persiapan Auth",
+      "title": "0.1 POST /api/auth/demo-login (Ambil JWT Valid HS256)",
+      "condition": "Memperoleh JWT HS256 valid dari API Gateway Demo Login",
+      "method": "POST",
+      "url": "http://localhost:3000/api/auth/demo-login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "statusText": "OK",
+      "responseTimeMs": 49,
+      "responseSizeBytes": 666,
+      "correlationId": "c70f98ce-b314-4f2c-8824-50ff2d1eedbb",
+      "result": "PASS",
+      "request": {
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "44d5adf0-71b1-453e-a8c0-3e63c96b8f5a"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "33"
+          }
+        ],
+        "body": {
+          "email": "anas@booknest.id"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "statusText": "OK",
+        "correlationId": "c70f98ce-b314-4f2c-8824-50ff2d1eedbb",
+        "body": {
+          "success": true,
+          "note": "Demo authentication helper pada API Gateway (bukan microservice bisnis keempat). Verifikasi JWT dilakukan mandiri di Order Service dan Payment Service.",
+          "data": {
+            "token": "REDACTED_JWT",
+            "tokenType": "Bearer",
+            "algorithm": "HS256",
+            "expiresAt": "2026-12-16T19:21:07.000Z",
+            "user": {
+              "id": "usr-001",
+              "name": "Anas Mahasiswa",
+              "email": "anas@booknest.id",
+              "role": "customer"
+            }
+          },
+          "correlationId": "c70f98ce-b314-4f2c-8824-50ff2d1eedbb"
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "Demo login mengembalikan HTTP 200 OK",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "Token JWT HS256 berhasil diterbitkan",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "shot": null
+    },
+    {
+      "id": "1",
+      "category": "Wajib",
+      "title": "Skenario 1 — GET /api/books (Request Normal -> 200 OK)",
+      "condition": "Request normal katalog publik",
+      "method": "GET",
+      "url": "http://localhost:3000/api/books",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "statusText": "OK",
+      "responseTimeMs": 188,
+      "responseSizeBytes": 9106,
+      "correlationId": "de4cf753-d012-4c76-8fad-742e44172898",
+      "result": "PASS",
+      "request": {
+        "headers": [
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "289fd588-05da-498a-a61f-4f9d22f6513c"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ],
+        "body": null
+      },
+      "response": {
+        "statusCode": 200,
+        "statusText": "OK",
+        "correlationId": "de4cf753-d012-4c76-8fad-742e44172898",
+        "body": {
+          "success": true,
+          "count": 11,
+          "data": [
+            {
+              "id": 1,
+              "title": "Atomic Habits",
+              "author": "James Clear",
+              "isbn": "978-602-06-3317-6",
+              "description": "Panduan praktis dan berbasis riset tentang bagaimana perubahan kecil yang konsisten dapat menghasilkan dampak luar biasa. James Clear memaparkan kerangka empat hukum perubahan perilaku untuk membangun kebiasaan baik dan menghentikan kebiasaan buruk.",
+              "price": 108000,
+              "stock": 22,
+              "coverUrl": "/covers/atomic-habits.svg",
+              "publishedYear": 2019,
+              "rating": 4.9,
+              "isFeatured": true,
+              "categoryId": 1,
+              "createdAt": "2026-12-16T15:47:07.029Z",
+              "updatedAt": "2026-12-16T16:50:55.839Z",
+              "category": {
+                "id": 1,
+                "name": "Pengembangan Diri",
+                "slug": "pengembangan-diri",
+                "description": "Buku produktivitas, kebiasaan baik, filsafat praktis, dan pengembangan pola pikir.",
+                "createdAt": "2026-12-16T15:47:06.997Z",
+                "updatedAt": "2026-12-16T15:47:06.997Z"
+              }
+            },
+            {
+              "id": 2,
+              "title": "Filosofi Teras",
+              "author": "Henry Manampiring",
+              "isbn": "978-602-412-518-9",
+              "description": "Sebuah pengantar ringan dan relevan tentang filsafat Stoisisme Yunani-Romawi kuno untuk membantu mengatasi emosi negatif, kecemasan modern, serta membangun mental yang tangguh di era serba cepat.",
+              "price": 98000,
+              "stock": 34,
+              "coverUrl": "/covers/filosofi-teras.svg",
+              "publishedYear": 2018,
+              "rating": 4.9,
+              "isFeatured": true,
+              "categoryId": 1,
+              "createdAt": "2026-12-16T15:47:07.037Z",
+              "updatedAt": "2026-12-16T16:15:48.110Z",
+              "category": {
+                "id": 1,
+                "name": "Pengembangan Diri",
+                "slug": "pengembangan-diri",
+                "description": "Buku produktivitas, kebiasaan baik, filsafat praktis, dan pengembangan pola pikir.",
+                "createdAt": "2026-12-16T15:47:06.997Z",
+                "updatedAt": "2026-12-16T15:47:06.997Z"
+              }
+            },
+            {
+              "id": 3,
+              "title": "Laskar Pelangi",
+              "author": "Andrea Hirata",
+              "isbn": "978-979-3062-79-2",
+              "description": "Kisah mengharukan sepuluh anak Belitong dari keluarga sederhana yang berjuang menuntut ilmu di SD Muhammadiyah Gantong dengan segala keterbatasan, namun penuh semangat, persahabatan, dan mimpi besar.",
+              "price": 89000,
+              "stock": 25,
+              "coverUrl": "/covers/laskar-pelangi.svg",
+              "publishedYear": 2005,
+              "rating": 4.8,
+              "isFeatured": true,
+              "categoryId": 2,
+              "createdAt": "2026-12-16T15:47:07.038Z",
+              "updatedAt": "2026-12-16T16:06:59.273Z",
+              "category": {
+                "id": 2,
+                "name": "Fiksi Indonesia",
+                "slug": "fiksi-indonesia",
+                "description": "Novel kontemporer dan kisah inspiratif karya penulis terbaik Indonesia.",
+                "createdAt": "2026-12-16T15:47:07.023Z",
+                "updatedAt": "2026-12-16T15:47:07.023Z"
+              }
+            },
+            {
+              "id": 4,
+              "title": "Bumi Manusia",
+              "author": "Pramoedya Ananta Toer",
+              "isbn": "978-979-97312-3-4",
+              "description": "Bagian pertama Tetralogi Buru yang memotret pergolakan Minke, pemuda pribumi terpelajar di era Hindia Belanda awal abad ke-20, dalam memperjuangkan martabat manusia, cinta, dan kesadaran kebangsaan.",
+              "price": 125000,
+              "stock": 17,
+              "coverUrl": "/covers/bumi-manusia.svg",
+              "publishedYear": 1980,
+              "rating": 4.9,
+              "isFeatured": true,
+              "categoryId": 3,
+              "createdAt": "2026-12-16T15:47:07.040Z",
+              "updatedAt": "2026-12-16T16:07:00.600Z",
+              "category": {
+                "id": 3,
+                "name": "Sastra & Sejarah",
+                "slug": "sastra-sejarah",
+                "description": "Karya sastra klasik, sejarah peradaban, dan refleksi kemanusiaan.",
+                "createdAt": "2026-12-16T15:47:07.025Z",
+                "updatedAt": "2026-12-16T15:47:07.025Z"
+              }
+            },
+            {
+              "id": 5,
+              "title": "Laut Bercerita",
+              "author": "Leila S. Chudori",
+              "isbn": "978-602-424-694-5",
+              "description": "Novel fiksi sejarah yang bertutur tentang persahabatan, cinta, keluarga, dan kehilangan di masa kelam aktivisme mahasiswa 1998, diceritakan melalui sudut pandang Biru Laut dan adiknya Asmara Jati.",
+              "price": 115000,
+              "stock": 27,
+              "coverUrl": "/covers/laut-bercerita.svg",
+              "publishedYear": 2017,
+              "rating": 4.9,
+              "isFeatured": true,
+              "categoryId": 2,
+              "createdAt": "2026-12-16T15:47:07.041Z",
+              "updatedAt": "2026-12-16T16:07:01.902Z",
+              "category": {
+                "id": 2,
+                "name": "Fiksi Indonesia",
+                "slug": "fiksi-indonesia",
+                "description": "Novel kontemporer dan kisah inspiratif karya penulis terbaik Indonesia.",
+                "createdAt": "2026-12-16T15:47:07.023Z",
+                "updatedAt": "2026-12-16T15:47:07.023Z"
+              }
+            },
+            {
+              "id": 6,
+              "title": "Rich Dad Poor Dad",
+              "author": "Robert T. Kiyosaki",
+              "isbn": "978-602-03-3317-5",
+              "description": "Buku literasi keuangan klasik yang membandingkan pola pikir finansial dua sosok ayah—menjelaskan perbedaan aset dan liabilitas serta bagaimana membuat uang bekerja untuk Anda.",
+              "price": 95000,
+              "stock": 40,
+              "coverUrl": "/covers/rich-dad-poor-dad.svg",
+              "publishedYear": 2016,
+              "rating": 4.7,
+              "isFeatured": false,
+              "categoryId": 4,
+              "createdAt": "2026-12-16T15:47:07.043Z",
+              "updatedAt": "2026-12-16T15:47:07.043Z",
+              "category": {
+                "id": 4,
+                "name": "Bisnis & Keuangan",
+                "slug": "bisnis-keuangan",
+                "description": "Literasi finansial, investasi, manajemen kekayaan, dan strategi bisnis.",
+                "createdAt": "2026-12-16T15:47:07.026Z",
+                "updatedAt": "2026-12-16T15:47:07.026Z"
+              }
+            },
+            {
+              "id": 7,
+              "title": "The Psychology of Money",
+              "author": "Morgan Housel",
+              "isbn": "978-602-6486-57-8",
+              "description": "Sembilan belas cerita pendek yang mengeksplorasi cara unik manusia berpikir tentang uang, kesabaran, risiko, dan kebebasan finansial—menunjukkan bahwa mengelola uang lebih banyak soal perilaku daripada rumus.",
+              "price": 105000,
+              "stock": 38,
+              "coverUrl": "/covers/psychology-of-money.svg",
+              "publishedYear": 2021,
+              "rating": 4.9,
+              "isFeatured": true,
+              "categoryId": 4,
+              "createdAt": "2026-12-16T15:47:07.045Z",
+              "updatedAt": "2026-12-16T15:47:07.045Z",
+              "category": {
+                "id": 4,
+                "name": "Bisnis & Keuangan",
+                "slug": "bisnis-keuangan",
+                "description": "Literasi finansial, investasi, manajemen kekayaan, dan strategi bisnis.",
+                "createdAt": "2026-12-16T15:47:07.026Z",
+                "updatedAt": "2026-12-16T15:47:07.026Z"
+              }
+            },
+            {
+              "id": 8,
+              "title": "Negeri 5 Menara",
+              "author": "Ahmad Fuadi",
+              "isbn": "978-979-22-4861-6",
+              "description": "Perjalanan Alif Fikri dan lima sahabatnya di Pondok Madani yang dipersatukan oleh mantra Man Jadda Wajada—siapa yang bersungguh-sungguh pasti akan berhasil meraih mimpinya hingga lintas benua.",
+              "price": 88000,
+              "stock": 32,
+              "coverUrl": "/covers/negeri-5-menara.svg",
+              "publishedYear": 2009,
+              "rating": 4.8,
+              "isFeatured": false,
+              "categoryId": 2,
+              "createdAt": "2026-12-16T15:47:07.046Z",
+              "updatedAt": "2026-12-16T15:47:07.046Z",
+              "category": {
+                "id": 2,
+                "name": "Fiksi Indonesia",
+                "slug": "fiksi-indonesia",
+                "description": "Novel kontemporer dan kisah inspiratif karya penulis terbaik Indonesia.",
+                "createdAt": "2026-12-16T15:47:07.023Z",
+                "updatedAt": "2026-12-16T15:47:07.023Z"
+              }
+            },
+            {
+              "id": 9,
+              "title": "Sapiens: Riwayat Singkat Umat Manusia",
+              "author": "Yuval Noah Harari",
+              "isbn": "978-602-424-416-3",
+              "description": "Eksplorasi mendalam sejarah Homo sapiens mulai dari Revolusi Kognitif, Revolusi Pertanian, hingga era ilmu pengetahuan modern yang membentuk peradaban dunia hari ini.",
+              "price": 145000,
+              "stock": 18,
+              "coverUrl": "/covers/sapiens.svg",
+              "publishedYear": 2017,
+              "rating": 4.8,
+              "isFeatured": false,
+              "categoryId": 3,
+              "createdAt": "2026-12-16T15:47:07.047Z",
+              "updatedAt": "2026-12-16T15:47:07.047Z",
+              "category": {
+                "id": 3,
+                "name": "Sastra & Sejarah",
+                "slug": "sastra-sejarah",
+                "description": "Karya sastra klasik, sejarah peradaban, dan refleksi kemanusiaan.",
+                "createdAt": "2026-12-16T15:47:07.025Z",
+                "updatedAt": "2026-12-16T15:47:07.025Z"
+              }
+            },
+            {
+              "id": 10,
+              "title": "Building Microservices",
+              "author": "Sam Newman",
+              "isbn": "978-1-492-03402-5",
+              "description": "Referensi utama merancang, membangun, dan mengoperasikan sistem terdistribusi berbasis arsitektur microservices, mencakup dekomposisi domain, API Gateway, keamanan, dan observability.",
+              "price": 185000,
+              "stock": 15,
+              "coverUrl": "/covers/building-microservices.svg",
+              "publishedYear": 2021,
+              "rating": 4.9,
+              "isFeatured": false,
+              "categoryId": 5,
+              "createdAt": "2026-12-16T15:47:07.048Z",
+              "updatedAt": "2026-12-16T15:47:07.048Z",
+              "category": {
+                "id": 5,
+                "name": "Teknologi",
+                "slug": "teknologi",
+                "description": "Rekayasa perangkat lunak, arsitektur sistem, dan pemrograman modern.",
+                "createdAt": "2026-12-16T15:47:07.027Z",
+                "updatedAt": "2026-12-16T15:47:07.027Z"
+              }
+            },
+            {
+              "id": 14,
+              "title": "Domain-Driven Design Distilled",
+              "author": "Vaughn Vernon",
+              "isbn": "978-602-8885-5576-7",
+              "description": "Panduan ringkas penerapan Bounded Context dan Domain-Driven Design pada arsitektur microservices.",
+              "price": 155000,
+              "stock": 20,
+              "coverUrl": "/covers/default-book.svg",
+              "publishedYear": 2016,
+              "rating": 4.8,
+              "isFeatured": false,
+              "categoryId": 5,
+              "createdAt": "2026-12-16T16:50:55.621Z",
+              "updatedAt": "2026-12-16T16:50:55.621Z",
+              "category": {
+                "id": 5,
+                "name": "Teknologi",
+                "slug": "teknologi",
+                "description": "Rekayasa perangkat lunak, arsitektur sistem, dan pemrograman modern.",
+                "createdAt": "2026-12-16T15:47:07.027Z",
+                "updatedAt": "2026-12-16T15:47:07.027Z"
+              }
+            }
+          ],
+          "meta": {
+            "categories": [
+              {
+                "id": 4,
+                "name": "Bisnis & Keuangan",
+                "slug": "bisnis-keuangan",
+                "description": "Literasi finansial, investasi, manajemen kekayaan, dan strategi bisnis.",
+                "bookCount": 2
+              },
+              {
+                "id": 2,
+                "name": "Fiksi Indonesia",
+                "slug": "fiksi-indonesia",
+                "description": "Novel kontemporer dan kisah inspiratif karya penulis terbaik Indonesia.",
+                "bookCount": 3
+              },
+              {
+                "id": 1,
+                "name": "Pengembangan Diri",
+                "slug": "pengembangan-diri",
+                "description": "Buku produktivitas, kebiasaan baik, filsafat praktis, dan pengembangan pola pikir.",
+                "bookCount": 2
+              },
+              {
+                "id": 3,
+                "name": "Sastra & Sejarah",
+                "slug": "sastra-sejarah",
+                "description": "Karya sastra klasik, sejarah peradaban, dan refleksi kemanusiaan.",
+                "bookCount": 2
+              },
+              {
+                "id": 5,
+                "name": "Teknologi",
+                "slug": "teknologi",
+                "description": "Rekayasa perangkat lunak, arsitektur sistem, dan pemrograman modern.",
+                "bookCount": 2
+              }
+            ]
+          },
+          "correlationId": "de4cf753-d012-4c76-8fad-742e44172898"
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "[Skenario 1] Status code harus 200 OK",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "[Skenario 1] Respons berisi array buku katalog yang valid",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "shot": "01-scenario-1-get-books.png"
+    },
+    {
+      "id": "2",
+      "category": "Wajib",
+      "title": "Skenario 2 — POST /api/books (Data Buku Valid -> 201 Created)",
+      "condition": "Mengirim data buku valid dengan ISBN unik",
+      "method": "POST",
+      "url": "http://localhost:3000/api/books",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "statusText": "Created",
+      "responseTimeMs": 25,
+      "responseSizeBytes": 776,
+      "correlationId": "40584902-6634-45f5-bdc3-0b62a6388e85",
+      "result": "PASS",
+      "request": {
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "b715871e-f848-446a-8cc8-efc3e642ed54"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "315"
+          }
+        ],
+        "body": {
+          "title": "Domain-Driven Design Distilled",
+          "author": "Vaughn Vernon",
+          "isbn": "978-602-66-8204-8",
+          "description": "Panduan ringkas penerapan Bounded Context dan Domain-Driven Design pada arsitektur microservices.",
+          "price": 155000,
+          "stock": 20,
+          "publishedYear": 2016,
+          "categoryName": "Teknologi"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "statusText": "Created",
+        "correlationId": "40584902-6634-45f5-bdc3-0b62a6388e85",
+        "body": {
+          "success": true,
+          "message": "Buku berhasil ditambahkan ke katalog.",
+          "data": {
+            "id": 15,
+            "title": "Domain-Driven Design Distilled",
+            "author": "Vaughn Vernon",
+            "isbn": "978-602-66-8204-8",
+            "description": "Panduan ringkas penerapan Bounded Context dan Domain-Driven Design pada arsitektur microservices.",
+            "price": 155000,
+            "stock": 20,
+            "coverUrl": "/covers/default-book.svg",
+            "publishedYear": 2016,
+            "rating": 4.8,
+            "isFeatured": false,
+            "categoryId": 5,
+            "createdAt": "2026-12-16T17:21:08.245Z",
+            "updatedAt": "2026-12-16T17:21:08.245Z",
+            "category": {
+              "id": 5,
+              "name": "Teknologi",
+              "slug": "teknologi",
+              "description": "Rekayasa perangkat lunak, arsitektur sistem, dan pemrograman modern.",
+              "createdAt": "2026-12-16T15:47:07.027Z",
+              "updatedAt": "2026-12-16T15:47:07.027Z"
+            }
+          },
+          "correlationId": "40584902-6634-45f5-bdc3-0b62a6388e85"
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "[Skenario 2] Status code harus 201 Created",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "[Skenario 2] Buku baru tersimpan dengan ID valid dan ISBN-13 valid (13 digit + checksum Mod-10)",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "shot": "02-scenario-2-post-books.png"
+    },
+    {
+      "id": "3",
+      "category": "Wajib",
+      "title": "Skenario 3 — GET /api/books/999999 (ID Tidak Ditemukan -> 404 Not Found)",
+      "condition": "ID buku tidak ditemukan (999999)",
+      "method": "GET",
+      "url": "http://localhost:3000/api/books/999999",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "statusText": "Not Found",
+      "responseTimeMs": 12,
+      "responseSizeBytes": 172,
+      "correlationId": "e21ac972-89be-40f2-81a6-e43b7d5d030b",
+      "result": "PASS",
+      "request": {
+        "headers": [
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "6bee5b25-5415-4c3d-96ba-c23fb836b6f5"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ],
+        "body": null
+      },
+      "response": {
+        "statusCode": 404,
+        "statusText": "Not Found",
+        "correlationId": "e21ac972-89be-40f2-81a6-e43b7d5d030b",
+        "body": {
+          "success": false,
+          "error": {
+            "code": "BOOK_NOT_FOUND",
+            "message": "Buku dengan ID 999999 tidak ditemukan.",
+            "details": null
+          },
+          "correlationId": "e21ac972-89be-40f2-81a6-e43b7d5d030b"
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "[Skenario 3] Status code harus 404 Not Found",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "[Skenario 3] Kode error BOOK_NOT_FOUND",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "shot": "03-scenario-3-get-book-404.png"
+    },
+    {
+      "id": "4",
+      "category": "Wajib",
+      "title": "Skenario 4 — POST /api/orders (JWT Valid & Buku Tersedia -> 201 Created)",
+      "condition": "Menggunakan JWT valid & buku tersedia (harga dihitung backend)",
+      "method": "POST",
+      "url": "http://localhost:3000/api/orders",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "statusText": "Created",
+      "responseTimeMs": 162,
+      "responseSizeBytes": 658,
+      "correlationId": "a684c453-3256-4a31-aa3c-9d9f60f6fb87",
+      "result": "PASS",
+      "request": {
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer <REDACTED>"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "1f036930-8708-4e83-ac52-968b13435dc3"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "199"
+          }
+        ],
+        "body": {
+          "customerName": "Anas Mahasiswa",
+          "customerEmail": "anas@booknest.id",
+          "shippingAddress": "Jl. Pendidikan No. 42, Bandung",
+          "items": [
+            {
+              "bookId": 1,
+              "quantity": 2,
+              "price": 100
+            }
+          ]
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "statusText": "Created",
+        "correlationId": "a684c453-3256-4a31-aa3c-9d9f60f6fb87",
+        "body": {
+          "success": true,
+          "message": "Pesanan berhasil dibuat dengan perhitungan harga resmi dari Book Catalog Service.",
+          "data": {
+            "id": 26,
+            "orderNumber": "BN-20261216-9569",
+            "userId": "usr-001",
+            "customerName": "Anas Mahasiswa",
+            "customerEmail": "anas@booknest.id",
+            "shippingAddress": "Jl. Pendidikan No. 42, Bandung",
+            "totalAmount": 216000,
+            "status": "PENDING",
+            "createdAt": "2026-12-16T17:21:08.475Z",
+            "updatedAt": "2026-12-16T17:21:08.475Z",
+            "items": [
+              {
+                "id": 27,
+                "orderId": 26,
+                "bookId": 1,
+                "bookTitle": "Atomic Habits",
+                "bookAuthor": "James Clear",
+                "coverUrl": "/covers/atomic-habits.svg",
+                "unitPrice": 108000,
+                "quantity": 2,
+                "subtotal": 216000
+              }
+            ]
+          },
+          "correlationId": "a684c453-3256-4a31-aa3c-9d9f60f6fb87"
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "[Skenario 4] Status code harus 201 Created",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "[Skenario 4] Pesanan dibuat dan totalAmount dihitung backend dari Catalog Service",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "shot": "04-scenario-4-post-orders.png"
+    },
+    {
+      "id": "5",
+      "category": "Wajib",
+      "title": "Skenario 5 — GET /api/orders/999999 (JWT Valid & ID Tidak Ditemukan -> 404 Not Found)",
+      "condition": "ID pesanan tidak ditemukan (999999) + JWT valid",
+      "method": "GET",
+      "url": "http://localhost:3000/api/orders/999999",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "statusText": "Not Found",
+      "responseTimeMs": 9,
+      "responseSizeBytes": 176,
+      "correlationId": "cc4f52ad-883b-49d9-bf3d-8d39428e274b",
+      "result": "PASS",
+      "request": {
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <REDACTED>"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "e99b3f27-86cb-4521-923d-a52af054c1d4"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ],
+        "body": null
+      },
+      "response": {
+        "statusCode": 404,
+        "statusText": "Not Found",
+        "correlationId": "cc4f52ad-883b-49d9-bf3d-8d39428e274b",
+        "body": {
+          "success": false,
+          "error": {
+            "code": "ORDER_NOT_FOUND",
+            "message": "Pesanan dengan ID 999999 tidak ditemukan.",
+            "details": null
+          },
+          "correlationId": "cc4f52ad-883b-49d9-bf3d-8d39428e274b"
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "[Skenario 5] Status code harus 404 Not Found (bukan 401 karena JWT valid)",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "[Skenario 5] Kode error ORDER_NOT_FOUND",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "shot": "05-scenario-5-get-order-404.png"
+    },
+    {
+      "id": "6",
+      "category": "Wajib",
+      "title": "Skenario 6 — POST /api/payments (JWT Valid & Pesanan Tersedia -> 201 Created)",
+      "condition": "Menggunakan JWT valid & ID pesanan hasil Skenario 4",
+      "method": "POST",
+      "url": "http://localhost:3000/api/payments",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "statusText": "Created",
+      "responseTimeMs": 108,
+      "responseSizeBytes": 564,
+      "correlationId": "e7ad5d96-27ad-44ab-91dd-779e611895d3",
+      "result": "PASS",
+      "request": {
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer <REDACTED>"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "a06c371f-6f79-433a-8c76-9c63630b2a9c"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "39"
+          }
+        ],
+        "body": {
+          "orderId": 26,
+          "method": "QRIS"
+        }
+      },
+      "response": {
+        "statusCode": 201,
+        "statusText": "Created",
+        "correlationId": "e7ad5d96-27ad-44ab-91dd-779e611895d3",
+        "body": {
+          "success": true,
+          "message": "Transaksi pembayaran berhasil dibuat.",
+          "data": {
+            "id": 26,
+            "transactionCode": "PAY-20261216-603315",
+            "orderId": 26,
+            "userId": "usr-001",
+            "method": "QRIS",
+            "amount": 216000,
+            "status": "PENDING",
+            "paidAt": null,
+            "createdAt": "2026-12-16T17:21:08.756Z",
+            "updatedAt": "2026-12-16T17:21:08.756Z",
+            "logs": [
+              {
+                "id": 50,
+                "paymentId": 26,
+                "previousStatus": null,
+                "newStatus": "PENDING",
+                "note": "Transaksi pembayaran dibuat untuk pesanan BN-20261216-9569 (QRIS) sebesar Rp216.000.",
+                "createdAt": "2026-12-16T17:21:08.756Z"
+              }
+            ]
+          },
+          "correlationId": "e7ad5d96-27ad-44ab-91dd-779e611895d3"
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "[Skenario 6] Status code harus 201 Created",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "[Skenario 6] Transaksi pembayaran dibuat menggunakan ID pesanan dari Skenario 4",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "shot": "06-scenario-6-post-payments.png"
+    },
+    {
+      "id": "7",
+      "category": "Wajib",
+      "title": "Skenario 7 — PUT /api/payments/{{createdPaymentId}}/status (JWT Kedaluwarsa -> 401 Unauthorized)",
+      "condition": "Menggunakan JWT HS256 kedaluwarsa (signature valid, exp lewat)",
+      "method": "PUT",
+      "url": "http://localhost:3000/api/payments/26/status",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "statusText": "Unauthorized",
+      "responseTimeMs": 8,
+      "responseSizeBytes": 197,
+      "correlationId": "3ffde46e-6207-4a21-89ef-17cfd6ab152e",
+      "result": "PASS",
+      "request": {
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer <REDACTED>"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "e204f6fc-3671-41cf-8588-a08d88ff7abc"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "22"
+          }
+        ],
+        "body": {
+          "status": "PAID"
+        }
+      },
+      "response": {
+        "statusCode": 401,
+        "statusText": "Unauthorized",
+        "correlationId": "3ffde46e-6207-4a21-89ef-17cfd6ab152e",
+        "body": {
+          "success": false,
+          "error": {
+            "code": "TOKEN_EXPIRED",
+            "message": "Token JWT sudah kedaluwarsa. Silakan login kembali untuk memperoleh token baru."
+          },
+          "correlationId": "3ffde46e-6207-4a21-89ef-17cfd6ab152e"
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "[Skenario 7] Status code harus 401 Unauthorized",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "[Skenario 7] Kode error TOKEN_EXPIRED (signature valid, klaim exp kedaluwarsa)",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "shot": "07-scenario-7-put-payment-401-expired.png"
+    },
+    {
+      "id": "8",
+      "category": "Wajib",
+      "title": "Skenario 8 — GET /api/orders/{{createdOrderId}} (Tanpa JWT -> 401 Unauthorized)",
+      "condition": "Tanpa header Authorization JWT",
+      "method": "GET",
+      "url": "http://localhost:3000/api/orders/26",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "statusText": "Unauthorized",
+      "responseTimeMs": 9,
+      "responseSizeBytes": 182,
+      "correlationId": "1be93987-7412-45b3-8923-a7ed327741e0",
+      "result": "PASS",
+      "request": {
+        "headers": [
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "8f318bf5-deff-4e3b-93c4-718b9210e37d"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ],
+        "body": null
+      },
+      "response": {
+        "statusCode": 401,
+        "statusText": "Unauthorized",
+        "correlationId": "1be93987-7412-45b3-8923-a7ed327741e0",
+        "body": {
+          "success": false,
+          "error": {
+            "code": "TOKEN_MISSING",
+            "message": "Akses ditolak. Header Authorization Bearer JWT wajib disertakan."
+          },
+          "correlationId": "1be93987-7412-45b3-8923-a7ed327741e0"
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "[Skenario 8] Status code harus 401 Unauthorized",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "[Skenario 8] Kode error TOKEN_MISSING",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "shot": "08-scenario-8-get-order-401-no-jwt.png"
+    },
+    {
+      "id": "+1A",
+      "category": "Tambahan",
+      "title": "Tambahan A — PUT /api/payments/{{createdPaymentId}}/status (JWT Valid, PAID -> 200 OK)",
+      "condition": "JWT valid + status PAID (Payment Service -> Order Service sync)",
+      "method": "PUT",
+      "url": "http://localhost:3000/api/payments/26/status",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "statusText": "OK",
+      "responseTimeMs": 23,
+      "responseSizeBytes": 816,
+      "correlationId": "054bc2bb-7c79-4cc2-9b9c-d177639ba4ff",
+      "result": "PASS",
+      "request": {
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer <REDACTED>"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "1917814b-efc5-46ba-aad1-65efb7f7ab59"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          },
+          {
+            "key": "Content-Length",
+            "value": "92"
+          }
+        ],
+        "body": {
+          "status": "PAID",
+          "note": "Verifikasi tambahan sinkronisasi PAID via Postman/Newman"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "statusText": "OK",
+        "correlationId": "054bc2bb-7c79-4cc2-9b9c-d177639ba4ff",
+        "body": {
+          "success": true,
+          "message": "Status pembayaran berhasil diperbarui menjadi PAID.",
+          "data": {
+            "id": 26,
+            "transactionCode": "PAY-20261216-603315",
+            "orderId": 26,
+            "userId": "usr-001",
+            "method": "QRIS",
+            "amount": 216000,
+            "status": "PAID",
+            "paidAt": "2026-12-16T17:21:09.041Z",
+            "createdAt": "2026-12-16T17:21:08.756Z",
+            "updatedAt": "2026-12-16T17:21:09.046Z",
+            "logs": [
+              {
+                "id": 51,
+                "paymentId": 26,
+                "previousStatus": "PENDING",
+                "newStatus": "PAID",
+                "note": "Verifikasi tambahan sinkronisasi PAID via Postman/Newman",
+                "createdAt": "2026-12-16T17:21:09.046Z"
+              },
+              {
+                "id": 50,
+                "paymentId": 26,
+                "previousStatus": null,
+                "newStatus": "PENDING",
+                "note": "Transaksi pembayaran dibuat untuk pesanan BN-20261216-9569 (QRIS) sebesar Rp216.000.",
+                "createdAt": "2026-12-16T17:21:08.756Z"
+              }
+            ]
+          },
+          "orderSync": {
+            "orderId": 26,
+            "status": "PAID"
+          },
+          "correlationId": "054bc2bb-7c79-4cc2-9b9c-d177639ba4ff"
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "[Tambahan] Status code harus 200 OK",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "[Tambahan] Pembayaran menjadi PAID dan orderSync menjadi PAID",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "shot": null
+    },
+    {
+      "id": "+1B",
+      "category": "Tambahan",
+      "title": "Tambahan B — GET /api/orders/{{createdOrderId}} (Verifikasi Order Status == PAID -> 200 OK)",
+      "condition": "Verifikasi status pesanan otomatis berubah menjadi PAID",
+      "method": "GET",
+      "url": "http://localhost:3000/api/orders/26",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "statusText": "OK",
+      "responseTimeMs": 11,
+      "responseSizeBytes": 561,
+      "correlationId": "70e7fa2f-0f10-42fc-9a30-44608709cbb6",
+      "result": "PASS",
+      "request": {
+        "headers": [
+          {
+            "key": "Authorization",
+            "value": "Bearer <REDACTED>"
+          },
+          {
+            "key": "User-Agent",
+            "value": "PostmanRuntime/7.39.1"
+          },
+          {
+            "key": "Accept",
+            "value": "*/*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          },
+          {
+            "key": "Postman-Token",
+            "value": "8b1f343d-3aed-4436-ae7c-f77716944a9b"
+          },
+          {
+            "key": "Host",
+            "value": "localhost:3000"
+          },
+          {
+            "key": "Accept-Encoding",
+            "value": "gzip, deflate, br"
+          },
+          {
+            "key": "Connection",
+            "value": "keep-alive"
+          }
+        ],
+        "body": null
+      },
+      "response": {
+        "statusCode": 200,
+        "statusText": "OK",
+        "correlationId": "70e7fa2f-0f10-42fc-9a30-44608709cbb6",
+        "body": {
+          "success": true,
+          "data": {
+            "id": 26,
+            "orderNumber": "BN-20261216-9569",
+            "userId": "usr-001",
+            "customerName": "Anas Mahasiswa",
+            "customerEmail": "anas@booknest.id",
+            "shippingAddress": "Jl. Pendidikan No. 42, Bandung",
+            "totalAmount": 216000,
+            "status": "PAID",
+            "createdAt": "2026-12-16T17:21:08.475Z",
+            "updatedAt": "2026-12-16T17:21:09.055Z",
+            "items": [
+              {
+                "id": 27,
+                "orderId": 26,
+                "bookId": 1,
+                "bookTitle": "Atomic Habits",
+                "bookAuthor": "James Clear",
+                "coverUrl": "/covers/atomic-habits.svg",
+                "unitPrice": 108000,
+                "quantity": 2,
+                "subtotal": 216000
+              }
+            ]
+          },
+          "correlationId": "70e7fa2f-0f10-42fc-9a30-44608709cbb6"
+        }
+      },
+      "assertions": [
+        {
+          "assertion": "[Tambahan] Status code harus 200 OK",
+          "passed": true,
+          "error": null
+        },
+        {
+          "assertion": "[Tambahan] Status pesanan di Order Service otomatis berubah menjadi PAID",
+          "passed": true,
+          "error": null
+        }
+      ],
+      "shot": null
+    }
+  ]
+}
